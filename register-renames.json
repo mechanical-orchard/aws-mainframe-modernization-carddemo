@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "renames": [
+    {"from": "file://jcl/READCARD.jcl", "to": "file://jcl/RENCARD.jcl"}
+  ]
+}

@@ -50,3 +50,10 @@ pre-existing `WAITSTEP` unresolved-assembly warning; no diagnostic is added.
 The move-only and case-only fixtures preserve their respective content hashes,
 and `.mo-parse` has the same Git blob on both branches:
 `e3af6355614ee6c2da0d8c571d6f03de77397e03`.
+
+## MT-6285: renamed JCL members
+
+- `app/jcl/READXREF.jcl` → `app/jcl/RENXREF.jcl`, identical bytes: preserve the UUID through unique content matching.
+- `app/jcl/READCARD.jcl` → `app/jcl/RENCARD.jcl`, with an added comment: preserve the UUID using root `register-renames.json`.
+
+The scheduler JOB names remain READXREF and READCARD. Copy the root manifest beside the generated `call-trees.json` when preparing a parse bundle. Without that manifest the edited rename gets a new UUID and the old row becomes absent.
